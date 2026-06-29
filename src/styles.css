@@ -1,0 +1,223 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cream: var(--cream);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
+  --color-peach: var(--peach);
+  --color-ink: var(--ink);
+
+  --font-display: "Cormorant Garamond", "Playfair Display", serif;
+  --font-script: "Caveat", cursive;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --shadow-soft: 0 10px 40px -12px rgb(214 100 80 / 0.18);
+  --shadow-card: 0 2px 12px -2px rgb(214 100 80 / 0.12);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Warm bakery palette (oklch) */
+  --background: oklch(0.985 0.012 60);          /* warm cream */
+  --foreground: oklch(0.28 0.05 30);            /* deep cocoa */
+  --ink: oklch(0.22 0.04 30);
+  --cream: oklch(0.97 0.018 60);
+  --peach: oklch(0.92 0.05 40);
+  --coral: oklch(0.74 0.16 35);                 /* warm coral */
+  --coral-deep: oklch(0.62 0.20 30);
+
+  --card: oklch(1 0.005 60);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+
+  --primary: var(--coral-deep);
+  --primary-foreground: oklch(0.99 0.01 60);
+  --secondary: var(--peach);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.95 0.018 50);
+  --muted-foreground: oklch(0.48 0.04 30);
+  --accent: var(--coral);
+  --accent-foreground: oklch(0.99 0.01 60);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.88 0.03 40);
+  --input: oklch(0.92 0.02 50);
+  --ring: var(--coral);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(at 8% 12%, oklch(0.96 0.04 35 / 0.55) 0px, transparent 50%),
+      radial-gradient(at 92% 88%, oklch(0.93 0.05 30 / 0.45) 0px, transparent 55%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+}
+
+@utility font-display { font-family: var(--font-display); }
+@utility font-script { font-family: var(--font-script); }
+
+@utility ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.6rem;
+  background: linear-gradient(180deg, oklch(0.78 0.14 35) 0%, oklch(0.70 0.17 32) 100%);
+  color: oklch(0.99 0.01 60);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  position: relative;
+  border-radius: 2px;
+  box-shadow: 0 4px 14px -6px oklch(0.6 0.2 30 / 0.5);
+}
+@utility ribbon-tail-left {
+  position: absolute; left: -10px; top: 0; width: 0; height: 0;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-right: 10px solid oklch(0.70 0.17 32);
+}
+@utility ribbon-tail-right {
+  position: absolute; right: -10px; top: 0; width: 0; height: 0;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-left: 10px solid oklch(0.70 0.17 32);
+}
+
+@utility dotted-leader {
+  flex: 1;
+  margin: 0 0.6rem;
+  border-bottom: 2px dotted oklch(0.78 0.06 35 / 0.55);
+  align-self: end;
+  margin-bottom: 0.55rem;
+}
+
+@utility card-bakery {
+  background: linear-gradient(180deg, oklch(1 0.005 60) 0%, oklch(0.985 0.015 55) 100%);
+  border: 1px solid oklch(0.85 0.05 35 / 0.6);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+@keyframes steam {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: translateY(-40px) scale(1.4); opacity: 0; }
+}
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@utility animate-float { animation: float-soft 6s ease-in-out infinite; }
+@utility animate-float-slow { animation: float-soft 9s ease-in-out infinite; }
+@utility animate-heart { animation: heart-beat 1.6s ease-in-out infinite; }
+@utility animate-marquee { animation: marquee 35s linear infinite; }
+
+/* ── Smoother page transitions ── */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+main > * {
+  animation: page-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Richer float animations ── */
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0)    rotate(0deg);  }
+  33%       { transform: translateY(-10px) rotate(1.5deg); }
+  66%       { transform: translateY(-5px)  rotate(-1deg); }
+}
+
+/* ── Smoother heart beat ── */
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1);    }
+  25%       { transform: scale(1.2);  }
+  50%       { transform: scale(1.05); }
+  75%       { transform: scale(1.15); }
+}
+
+/* ── Nav link underline slide ── */
+nav a span {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: left;
+}
+
+/* ── Card hover glow ── */
+.card-bakery {
+  transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Input focus glow ── */
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 3px rgb(214 100 80 / 0.15);
+}
+
+/* ── Button press feel ── */
+button:active, a:active {
+  transform: scale(0.98);
+}
+
+/* ── Marquee speed variation ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
